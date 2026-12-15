@@ -572,7 +572,19 @@ img { max-width: 100%; }
   margin: 20px 0;
   line-height: 1.65;
   font-size: 13.5px;
+  max-height: 520px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #64748b transparent;
 }
+
+.entry pre::-webkit-scrollbar { width: 8px; }
+.entry pre::-webkit-scrollbar-track { background: transparent; }
+.entry pre::-webkit-scrollbar-thumb {
+  background: #64748b;
+  border-radius: 4px;
+}
+.entry pre::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
 
 .entry pre code, .entry pre code * { font-family: var(--font-mono) !important; }
 
@@ -645,6 +657,8 @@ img { max-width: 100%; }
   .post.single { padding: 24px 20px 14px; border-radius: 12px; }
   .post.single > h1 { font-size: 25px; }
   .post.single .entry { font-size: 16px; }
+
+  .post.single .entry pre { max-height: 420px; }
 
   .tag-post-list li { flex-direction: column; gap: 2px; }
 }

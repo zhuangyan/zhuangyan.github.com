@@ -6,7 +6,7 @@
 name: Zhuang Yan
 
 # Short bio or description (displayed in the header)
-description: 庄严的网站，加油2024！
+description: 后端工程师 · Python / Linux / Django 笔记
 
 # URL of your avatar or profile pic (you could use your GitHub profile pic)
 avatar: /static/img/avatar.jpg
@@ -18,7 +18,7 @@ avatar: /static/img/avatar.jpg
 # Includes an icon in the footer for each username you enter
 footer-links:
   dribbble:
-  email:
+  email: arcgis@qq.com
   facebook:
   flickr:
   github: zhuangyan
@@ -45,7 +45,7 @@ google_analytics:
 
 # Your website URL (e.g. http://barryclark.github.io or http://www.barryclark.co)
 # Used for Sitemap.xml and your RSS feed
-url:
+url: https://www.zhuangyan.cn
 
 # If you're hosting your site at a Project repository on GitHub pages
 # (http://yourusername.github.io/repository-name)
@@ -69,8 +69,9 @@ sass:
   style: :expanded # You might prefer to minify using :compressed
 
 # Use the following plug-ins
-gems:
+plugins:
   - jekyll-sitemap # Create a sitemap using the official Jekyll sitemap gem
+  - jekyll-paginate
 
 # Exclude these files from your production _site
 exclude:

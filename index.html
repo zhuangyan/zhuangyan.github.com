@@ -1,18 +1,39 @@
 ---
 layout: default
 ---
+<section class="intro-card">
+  <img src="{{ site.avatar }}" alt="{{ site.name }}">
+  <div class="intro-text">
+    <h2 class="intro-name">{{ site.name }}</h2>
+    <p class="intro-desc">{{ site.description }}</p>
+    <p class="intro-links">
+      <a href="/about/">关于我</a>
+      <span>·</span>
+      <a href="https://github.com/{{ site.footer-links.github }}" target="_blank" rel="noopener">GitHub</a>
+      <span>·</span>
+      <a href="mailto:arcgis@qq.com">Email</a>
+    </p>
+  </div>
+</section>
 
 <div class="posts">
   {% for post in paginator.posts %}
     <article class="post">
-
       <h1><a href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a></h1>
 
-      <div class="entry">
-        {{ post.excerpt }}
+      <div class="post-meta">
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
+        {% if post.tags.size > 0 %}
+          <span class="meta-sep">·</span>
+          {% for tag in post.tags %}{% if tag != "" %}<a class="tag-pill" href="/tags/#{{ tag }}">{{ tag }}</a>{% endif %}{% endfor %}
+        {% endif %}
       </div>
 
-      <a href="{{ site.baseurl }}{{ post.url }}" class="read-more">Read More</a>
+      <div class="entry">
+        {{ post.excerpt | remove_first: "  " | remove_first: "　" }}
+      </div>
+
+      <a href="{{ site.baseurl }}{{ post.url }}" class="read-more">继续阅读</a>
     </article>
   {% endfor %}
 </div>

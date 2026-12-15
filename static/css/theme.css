@@ -342,6 +342,28 @@ img { max-width: 100%; }
 
 .post.single .entry blockquote p { margin: 12px 0; font-style: normal; }
 
+/* 折叠块（常见问题 / 独立提示词） */
+.post.single .entry details {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 18px;
+  margin: 14px 0;
+}
+
+.post.single .entry details summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--ink);
+  outline: none;
+}
+
+.post.single .entry details summary:hover { color: var(--primary); }
+
+.post.single .entry details[open] summary { margin-bottom: 12px; }
+
+.post.single .entry details pre { margin: 12px 0; }
+
 .post.single .entry img {
   display: block;
   margin: 18px auto;
@@ -381,7 +403,6 @@ img { max-width: 100%; }
 
 /* 代码块复制按钮 */
 .code-block { position: relative; }
-
 .code-block .copy-btn {
   position: absolute;
   top: 8px;

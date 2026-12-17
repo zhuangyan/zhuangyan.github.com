@@ -1,4 +1,3 @@
-@import url(https://fonts.googleapis.com/css?family=Yanone+Kaffeesatz:bold);
 /*
 
 Copyright Stephen McDonald. Please see LICENSE.
@@ -174,7 +173,7 @@ em a {font-style:italic;}
     footer li {margin-bottom:10px;}
     .footer-right {margin:10px 5px 0 0;}
     .highlight {overflow-x:scroll;}
-    pre {width:618px;}
+    pre {width:auto;}
 }
 
 .ad {

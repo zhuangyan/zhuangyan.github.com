@@ -1,7 +1,7 @@
 ---
 layout: default
 ---
-<script src="/static/js/jquery.qrcode.min.js"></script>
+<div class="reading-progress" aria-hidden="true"><div class="reading-progress-bar" id="readingProgressBar"></div></div>
 <article class="post single">
   <h1>{{ page.title }}</h1>
   <div class="post-meta">
@@ -48,84 +48,171 @@ layout: default
 
       </div>
 </div>
-<script type="text/javascript">
-  $("#code").qrcode({
-  	height: 196,
-    width: 196,
-    text: "http://www.zhuangyan.cn{{ page.url }}"
-  });
-  $('.codepic').hover(function(){$('#code').fadeIn()},function(){$('#code').fadeOut()});
-  $('.backup').click(function(){
-    $('body,html').animate({scrollTop:0},500)
-  });
-  $(".backup").hide();
-  $(function() {
-    $(window).scroll(function(){
-      if ($(window).scrollTop()>500){
-        $(".backup").fadeIn(1000);
-      }else{
-        $(".backup").fadeOut(1000);
-      }
-    });
-  });
-
-</script>
 
 <script>
-  // 代码块复制按钮
-  document.querySelectorAll('.entry pre').forEach(function (pre) {
-    var wrap = document.createElement('div');
-    wrap.className = 'code-block';
-    pre.parentNode.insertBefore(wrap, pre);
-    wrap.appendChild(pre);
-    var btn = document.createElement('button');
-    btn.className = 'copy-btn';
-    btn.type = 'button';
-    btn.textContent = '复制';
-    btn.addEventListener('click', function () {
-      var text = pre.innerText;
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(text).then(function () {
+(function () {
+  document.addEventListener('DOMContentLoaded', function () {
+    var $ = window.jQuery;
+
+    // ---------------- 二维码 / 返回顶部 ----------------
+    if ($) {
+      $("#code").qrcode({
+        height: 196,
+        width: 196,
+        text: "http://www.zhuangyan.cn{{ page.url }}"
+      });
+      $('.codepic').hover(function(){ $('#code').fadeIn(); }, function(){ $('#code').fadeOut(); });
+      $('.backup').click(function(){
+        $('body,html').animate({ scrollTop: 0 }, 500);
+      });
+      $(".backup").hide();
+      $(window).scroll(function(){
+        if ($(window).scrollTop() > 500) {
+          $(".backup").fadeIn(1000);
+        } else {
+          $(".backup").fadeOut(1000);
+        }
+      });
+    }
+
+    // ---------------- 代码块复制按钮 ----------------
+    document.querySelectorAll('.entry pre').forEach(function (pre) {
+      var wrap = document.createElement('div');
+      wrap.className = 'code-block';
+      pre.parentNode.insertBefore(wrap, pre);
+      wrap.appendChild(pre);
+      var btn = document.createElement('button');
+      btn.className = 'copy-btn';
+      btn.type = 'button';
+      btn.textContent = '复制';
+      btn.addEventListener('click', function () {
+        var text = pre.innerText;
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(text).then(function () {
+            btn.textContent = '已复制';
+            setTimeout(function () { btn.textContent = '复制'; }, 1500);
+          });
+        } else {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
           btn.textContent = '已复制';
           setTimeout(function () { btn.textContent = '复制'; }, 1500);
-        });
-      } else {
-        var ta = document.createElement('textarea');
-        ta.value = text;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
-        btn.textContent = '已复制';
-        setTimeout(function () { btn.textContent = '复制'; }, 1500);
-      }
-    });
-    wrap.appendChild(btn);
-  });
-
-  // 点击图片放大
-  (function () {
-    var imgs = document.querySelectorAll('.entry p img:not([width])');
-    if (!imgs.length) return;
-    var overlay = document.createElement('div');
-    overlay.className = 'img-overlay';
-    overlay.innerHTML = '<img alt="">';
-    document.body.appendChild(overlay);
-    function close() { overlay.classList.remove('show'); }
-    imgs.forEach(function (img) {
-      img.classList.add('zoomable');
-      img.addEventListener('click', function (e) {
-        e.preventDefault();
-        overlay.querySelector('img').src = img.src;
-        overlay.classList.add('show');
+        }
       });
+      wrap.appendChild(btn);
     });
-    overlay.addEventListener('click', close);
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') close();
+
+    // ---------------- 图片懒加载 ----------------
+    document.querySelectorAll('.entry img').forEach(function (img) {
+      if (!img.hasAttribute('loading')) img.setAttribute('loading', 'lazy');
+      if (!img.hasAttribute('decoding')) img.setAttribute('decoding', 'async');
     });
-  })();
+
+    // ---------------- 阅读进度条 + 目录高亮 ----------------
+    var bar = document.getElementById('readingProgressBar');
+    var headings = Array.prototype.slice.call(
+      document.querySelectorAll('.post.single .entry h2, .post.single .entry h3')
+    );
+    var tocLinks = [];
+
+    // 目录（TOC）
+    if (headings.length >= 3) {
+      var details = document.createElement('details');
+      details.className = 'post-toc';
+      details.open = window.innerWidth >= 768;
+      var summary = document.createElement('summary');
+      summary.textContent = '目录（' + headings.length + '）';
+      var ol = document.createElement('ol');
+      ol.className = 'post-toc-list';
+
+      headings.forEach(function (h, i) {
+        if (!h.id) h.id = 'section-' + (i + 1);
+        var li = document.createElement('li');
+        if (h.tagName === 'H3') li.className = 'toc-h3';
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.textContent = h.textContent;
+        li.appendChild(a);
+        ol.appendChild(li);
+        tocLinks.push({ link: a, heading: h });
+      });
+
+      details.appendChild(summary);
+      details.appendChild(ol);
+      var meta = document.querySelector('.post.single .post-meta');
+      if (meta && meta.parentNode) meta.parentNode.insertBefore(details, meta.nextSibling);
+
+      ol.addEventListener('click', function (e) {
+        var a = e.target.closest ? e.target.closest('a') : null;
+        if (!a || !a.getAttribute('href')) return;
+        var id = a.getAttribute('href').slice(1);
+        var target = document.getElementById(id);
+        if (!target) return;
+        e.preventDefault();
+        var top = target.getBoundingClientRect().top + window.pageYOffset - 84;
+        window.scrollTo({ top: top, behavior: 'smooth' });
+        if (history.replaceState) history.replaceState(null, '', '#' + id);
+      });
+    }
+
+    // 滚动监听：进度条 + 当前目录项
+    var ticking = false;
+    function updateOnScroll() {
+      var doc = document.documentElement;
+      if (bar) {
+        var total = doc.scrollHeight - window.innerHeight;
+        var ratio = total > 0 ? Math.min(1, Math.max(0, window.pageYOffset / total)) : 0;
+        bar.style.transform = 'scaleX(' + ratio + ')';
+      }
+      if (tocLinks.length) {
+        var current = null;
+        tocLinks.forEach(function (item) {
+          if (item.heading.getBoundingClientRect().top <= 120) current = item;
+        });
+        tocLinks.forEach(function (item) {
+          item.link.classList.toggle('active', item === current);
+        });
+      }
+      ticking = false;
+    }
+
+    window.addEventListener('scroll', function () {
+      if (!ticking) {
+        window.requestAnimationFrame(updateOnScroll);
+        ticking = true;
+      }
+    }, { passive: true });
+    updateOnScroll();
+
+    // ---------------- 点击图片放大 ----------------
+    (function () {
+      var imgs = document.querySelectorAll('.entry p img:not([width])');
+      if (!imgs.length) return;
+      var overlay = document.createElement('div');
+      overlay.className = 'img-overlay';
+      overlay.innerHTML = '<img alt="">';
+      document.body.appendChild(overlay);
+      function close() { overlay.classList.remove('show'); }
+      imgs.forEach(function (img) {
+        img.classList.add('zoomable');
+        img.addEventListener('click', function (e) {
+          e.preventDefault();
+          overlay.querySelector('img').src = img.src;
+          overlay.classList.add('show');
+        });
+      });
+      overlay.addEventListener('click', close);
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') close();
+      });
+    })();
+  });
+})();
 </script>
 
-   {% include gitment.html %}
+   {% include utterances.html %}
 </article>

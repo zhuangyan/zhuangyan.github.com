@@ -15,7 +15,7 @@ tags: ["python"]
 
 Spleeter 基于 TensorFlow 开发，本身运行速度非常快。分离过程可以在 GPU 或 CPU 上执行。在 GPU 上运行，如果它将音频文件分成四个音轨，可以比实时速度快 100 倍。 
 
-<img src="/static/img/2019/spleeter01.jpg" width = "800px" title="示意图"/>
+<img src="/static/img/2019/spleeter01.jpg" width = "800px" title="示意图" height="500" loading="lazy" decoding="async"/>
 
 ## 安装
 
@@ -37,7 +37,7 @@ spleeter separate -i spleeter/audio_example.mp3 -p spleeter:2stems -o output
 
 然后，我测试了一下爱奇艺下载的mp4文件,分离效果也很好！
 
-<img src="/static/img/2019/spleeter02.png" width = "800px" title="程序运行截图"/>
+<img src="/static/img/2019/spleeter02.png" width = "800px" title="程序运行截图" height="406" loading="lazy" decoding="async"/>
 
 
 我用pip安装时没有OMP开始的日志输出，只有用github的源码安装的才能看到！

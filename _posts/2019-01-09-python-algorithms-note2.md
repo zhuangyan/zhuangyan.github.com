@@ -92,7 +92,7 @@ In [6]: cProfile.run('sumtest()')
 &emsp;&emsp;对于图结构的实现来说，邻接列表是最直观的方式之一。
 接下来，我们就要用数据结构来表示图。
 
-![2-3](/static/img/python-algorithms-2-3.png)
+<img src="/static/img/python-algorithms-2-3.png" alt="2-3" width="597" height="368" loading="lazy" decoding="async">
 
 
 

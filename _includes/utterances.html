@@ -1,0 +1,29 @@
+<!-- 评论系统：utterances（基于 GitHub Issues，https://utteranc.es）
+     首次启用：在 https://github.com/apps/utterances 安装 App，并授权仓库。 -->
+<div id="utterances-container" class="utterances-comments"></div>
+<script>
+(function () {
+  function mount() {
+    var container = document.getElementById('utterances-container');
+    if (!container || container.getAttribute('data-mounted')) return;
+    container.setAttribute('data-mounted', '1');
+
+    var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    var s = document.createElement('script');
+    s.src = 'https://utteranc.es/client.js';
+    s.setAttribute('repo', '{{ site.comment_utterances_repo }}');
+    s.setAttribute('issue-term', 'pathname');
+    s.setAttribute('label', '{{ site.comment_utterances_label | default: "comment" }}');
+    s.setAttribute('theme', dark ? 'github-dark' : 'github-light');
+    s.setAttribute('crossorigin', 'anonymous');
+    s.setAttribute('async', 'true');
+    container.appendChild(s);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mount);
+  } else {
+    mount();
+  }
+})();
+</script>

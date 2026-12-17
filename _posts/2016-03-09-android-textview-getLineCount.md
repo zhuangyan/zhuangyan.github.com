@@ -67,6 +67,6 @@ fShowAllTv.setOnClickListener(new OnClickListener() {
     {% endhighlight %}
 
 来个效果图：
-<em class="center"><img src="/static/img/zhmjsyq.png"></em>
+<em class="center"><img src="/static/img/zhmjsyq.png" width="361" height="545" loading="lazy" decoding="async"></em>
 
 

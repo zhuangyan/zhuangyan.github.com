@@ -1,0 +1,162 @@
+---
+layout: page
+title: Search
+permalink: /search/
+---
+<div class="search-page">
+  <form class="search-box" role="search" onsubmit="return false;">
+    <input id="searchInput" type="search" placeholder="搜索 {{ site.posts | size }} 篇文章：标题、标签、正文…"
+           autocomplete="off" spellcheck="false" aria-label="搜索文章">
+    <kbd>/</kbd>
+  </form>
+  <p class="search-hint" id="searchHint">共 {{ site.posts | size }} 篇文章 · 输入关键词开始搜索，支持空格分词</p>
+  <ul class="search-results" id="searchResults"></ul>
+</div>
+
+<script>
+(function () {
+  var input = document.getElementById('searchInput');
+  var results = document.getElementById('searchResults');
+  var hint = document.getElementById('searchHint');
+  var DEFAULT_HINT = hint.textContent;
+  var MAX_RESULTS = 50;
+  var dataPromise = null;
+  var timer = null;
+
+  function load() {
+    if (!dataPromise) {
+      dataPromise = fetch('{{ "/search.json" | relative_url }}').then(function (r) {
+        if (!r.ok) throw new Error('search.json ' + r.status);
+        return r.json();
+      });
+    }
+    return dataPromise;
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function escapeRegExp(s) {
+    return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
+
+  function highlight(text, terms) {
+    var html = escapeHtml(text);
+    if (!terms.length) return html;
+    var re = new RegExp('(' + terms.map(escapeRegExp).join('|') + ')', 'gi');
+    return html.replace(re, '<mark>$1</mark>');
+  }
+
+  function makeSnippet(content, term) {
+    var idx = content.toLowerCase().indexOf(term.toLowerCase());
+    if (idx < 0) idx = 0;
+    var start = Math.max(0, idx - 40);
+    return (start > 0 ? '…' : '') + content.slice(start, start + 160) + '…';
+  }
+
+  function render(scored, terms, query) {
+    results.innerHTML = '';
+    if (!scored.length) {
+      hint.textContent = '没有找到与“' + query + '”相关的文章';
+      return;
+    }
+    hint.textContent = '找到 ' + scored.length + ' 篇相关文章' +
+      (scored.length > MAX_RESULTS ? '，显示前 ' + MAX_RESULTS + ' 篇' : '');
+
+    var frag = document.createDocumentFragment();
+    scored.slice(0, MAX_RESULTS).forEach(function (item) {
+      var p = item.p;
+      var li = document.createElement('li');
+      li.className = 'search-item';
+
+      var a = document.createElement('a');
+      a.className = 'search-item-title';
+      a.href = p.url;
+      a.innerHTML = highlight(p.title, terms);
+      li.appendChild(a);
+
+      var meta = document.createElement('div');
+      meta.className = 'search-item-meta';
+      meta.textContent = p.date + (p.tags && p.tags.length ? ' · ' + p.tags.join(' / ') : '');
+      li.appendChild(meta);
+
+      var snippet = item.snippet || (p.content || '').slice(0, 140);
+      if (snippet) {
+        var snip = document.createElement('p');
+        snip.className = 'search-item-snippet';
+        snip.innerHTML = highlight(snippet, terms);
+        li.appendChild(snip);
+      }
+      frag.appendChild(li);
+    });
+    results.appendChild(frag);
+  }
+
+  function run() {
+    var query = input.value.trim();
+    if (!query) {
+      results.innerHTML = '';
+      hint.textContent = DEFAULT_HINT;
+      return;
+    }
+    var terms = query.split(/\s+/).filter(Boolean);
+    load().then(function (data) {
+      var scored = [];
+      data.forEach(function (p) {
+        var title = p.title || '';
+        var content = p.content || '';
+        var tagText = (p.tags || []).join(' ');
+        var score = 0;
+        var snippet = '';
+
+        terms.forEach(function (term) {
+          var lt = term.toLowerCase();
+          if (title.toLowerCase().indexOf(lt) > -1) score += 10;
+          if (tagText.toLowerCase().indexOf(lt) > -1) score += 6;
+          var c = content.toLowerCase();
+          var first = c.indexOf(lt);
+          if (first > -1) {
+            var count = c.split(lt).length - 1;
+            score += 2 + Math.min(3, count * 0.5);
+            if (!snippet) snippet = makeSnippet(content, term);
+          }
+        });
+
+        if (score > 0) scored.push({ p: p, score: score, snippet: snippet });
+      });
+
+      scored.sort(function (a, b) {
+        return b.score - a.score || (a.p.date < b.p.date ? 1 : -1);
+      });
+      render(scored, terms, query);
+    }).catch(function () {
+      hint.textContent = '搜索索引加载失败，请刷新重试';
+    });
+  }
+
+  input.addEventListener('input', function () {
+    clearTimeout(timer);
+    timer = setTimeout(run, 150);
+  });
+
+  input.addEventListener('focus', function () { load(); }, { once: true });
+
+  // 支持 /search/?q=关键词 直接搜索
+  var params = new URLSearchParams(window.location.search);
+  if (params.get('q')) {
+    input.value = params.get('q');
+    run();
+  }
+
+  // 全局按 / 聚焦搜索框
+  document.addEventListener('keydown', function (e) {
+    if (e.key === '/' && document.activeElement !== input && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) {
+      e.preventDefault();
+      input.focus();
+    }
+  });
+})();
+</script>

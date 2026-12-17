@@ -13,7 +13,7 @@ tags: ["dokcer","elk"]
 开源实时日志分析平台 Elastic Stack（旧称ELK Stack）能够完美的解决我们上述的问题， ELK 由 ElasticSearch 、 Logstash 和 Kiabana 三个开源工具组成。
 
 ## 🌩️体系架构
-<img src="/static/img/2020/elk01.png" title="体系架构"/>
+<img src="/static/img/2020/elk01.png" title="体系架构" width="765" height="384" loading="lazy" decoding="async"/>
 
 ## 🌩️下载相关的docker镜像
 ~~~
@@ -206,4 +206,4 @@ test_logger.info('python-logstash: test extra fields', extra=extra)
 
 在kibana上查看的测试日志如下：
 
-<img src="/static/img/2020/elk02.png" title="kibana"/>
+<img src="/static/img/2020/elk02.png" title="kibana" width="1419" height="633" loading="lazy" decoding="async"/>

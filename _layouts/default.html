@@ -5,8 +5,19 @@
     <title>{% if page.title %}{{ page.title }} – {% endif %}{{ site.name }} – {{ site.description }}</title>
 
     {% include meta.html %}
-    <link rel="icon" type="image/png" href="/favicon.png">
-    <link rel="apple-touch-icon" href="/favicon.png">
+
+    <script>
+      // 主题初始化：放在样式表之前，避免日夜模式闪烁
+      (function () {
+        var stored = null;
+        try { stored = localStorage.getItem('theme'); } catch (e) {}
+        var dark = stored ? stored === 'dark'
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      })();
+    </script>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" href="/static/img/avatar.jpg">
     <!--[if lt IE 9]>
       <script src="https://html5shiv.googlecode.com/svn/trunk/html5.js"></script>
     <![endif]-->
@@ -15,9 +26,11 @@
     <link rel="stylesheet" href="/static/css/style.css">
     <link rel="stylesheet" href="/static/css/theme.css">
     <link rel="alternate" type="application/rss+xml" title="{{ site.name }} - {{ site.description }}" href="{{ site.baseurl }}/feed.xml" />
-    <script src="/static/js/jquery-1.11.0.js"> </script>
-    <!-- Bootstrap Core JavaScript -->
-    <script src="/static/js/bootstrap.min.js"></script>
+    {% if page.layout == 'post' %}
+    <script defer src="/static/js/jquery-1.11.0.js"></script>
+    <script defer src="/static/js/jquery.qrcode.min.js"></script>
+    {% endif %}
+    <script defer src="/static/js/nav.js"></script>
     <script>
     var _hmt = _hmt || [];
     (function() {
@@ -36,7 +49,7 @@
       <div class="container">
         <!-- Brand and toggle get grouped for better mobile display -->
         <div class="navbar-header">
-          <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1">
+          <button type="button" class="navbar-toggle" aria-expanded="false" data-target="#bs-example-navbar-collapse-1">
             <span class="sr-only">
               Toggle navigation
             </span>
@@ -50,6 +63,15 @@
           <a class="navbar-brand" href="/">
             {{ site.name }}
           </a>
+          <button type="button" class="theme-toggle" id="themeToggle" aria-label="切换夜间模式" title="切换夜间模式">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.5"></circle>
+              <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M19.07 4.93l-1.77 1.77M6.7 17.3l-1.77 1.77"></path>
+            </svg>
+          </button>
         </div>
         <!-- Collect the nav links, forms, and other content for toggling -->
         <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
@@ -80,22 +102,78 @@
     </div>
 
     {% include analytics.html %}
+
+    <script>
+      // 夜间模式切换
+      (function () {
+        var root = document.documentElement;
+        var btn = document.getElementById('themeToggle');
+        var meta = document.getElementById('themeColorMeta');
+        var COLORS = { light: '#f7fafc', dark: '#0f172a' };
+
+        function currentTheme() {
+          return root.getAttribute('data-theme') || 'light';
+        }
+
+        // 同步评论区（utterances）主题
+        function syncCommentsTheme(theme) {
+          var frame = document.querySelector('iframe.utterances-frame');
+          if (frame && frame.contentWindow) {
+            frame.contentWindow.postMessage({
+              type: 'set-theme',
+              theme: theme === 'dark' ? 'github-dark' : 'github-light'
+            }, 'https://utteranc.es');
+          }
+        }
+
+        function apply(theme) {
+          root.setAttribute('data-theme', theme);
+          if (meta) meta.setAttribute('content', COLORS[theme] || COLORS.light);
+          if (btn) {
+            var label = theme === 'dark' ? '切换到日间模式' : '切换夜间模式';
+            btn.setAttribute('aria-label', label);
+            btn.setAttribute('title', label);
+          }
+          syncCommentsTheme(theme);
+        }
+
+        apply(currentTheme());
+
+        if (btn) {
+          btn.addEventListener('click', function () {
+            var next = currentTheme() === 'dark' ? 'light' : 'dark';
+            try { localStorage.setItem('theme', next); } catch (e) {}
+            apply(next);
+          });
+        }
+
+        // 评论 iframe 加载完成后同步一次主题
+        document.addEventListener('load', function (e) {
+          if (e.target && e.target.classList && e.target.classList.contains('utterances-frame')) {
+            syncCommentsTheme(currentTheme());
+          }
+        }, true);
+
+        // 未手动选择时，跟随系统切换
+        if (window.matchMedia) {
+          var mq = window.matchMedia('(prefers-color-scheme: dark)');
+          var onSystemChange = function (e) {
+            var stored = null;
+            try { stored = localStorage.getItem('theme'); } catch (err) {}
+            if (!stored) apply(e.matches ? 'dark' : 'light');
+          };
+          if (mq.addEventListener) mq.addEventListener('change', onSystemChange);
+          else if (mq.addListener) mq.addListener(onSystemChange);
+        }
+      })();
+
+      // 当前导航高亮
+      (function () {
+        var map = { About: 'about', Archives: 'archives', Tags: 'tags', Search: 'search' };
+        var id = map['{{ page.title }}'] || 'blog';
+        var item = document.getElementById(id);
+        if (item) item.classList.add('active');
+      })();
+    </script>
   </body>
 </html>
-<script type="text/javascript">//<![CDATA[
-$(document).ready(function(){
-  $("li", "#nav_ul").removeClass("active");
-  var title = '{{ page.title }}';
-  if(title == 'About'){
-    $("#about").addClass("active");
-  }else if(title == 'Archives'){
-    $("#archives").addClass("active");
-  }else if(title == 'Tags'){
-    $("#tags").addClass("active");
-  }
-  else{
-    $("#blog").addClass("active");
-  }
-});
-//]]>
-</script>

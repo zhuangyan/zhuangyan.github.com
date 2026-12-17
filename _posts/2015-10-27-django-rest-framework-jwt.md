@@ -72,8 +72,8 @@ Authorization正确则会正常返回请求信息，如果头消息中没有Auth
 
 在windows下，你可以用restclient-ui图形化工具测试你的restful api
 
-<em class="center"><img src="/static/img/JWT_RESTClient_Test1.png"></em>
-<em class="center"><img src="/static/img/JWT_RESTClient_Test2.png"></em>
+<em class="center"><img src="/static/img/JWT_RESTClient_Test1.png" width="493" height="593" loading="lazy" decoding="async"></em>
+<em class="center"><img src="/static/img/JWT_RESTClient_Test2.png" width="496" height="597" loading="lazy" decoding="async"></em>
 
 
 

@@ -71,9 +71,9 @@ function sha256_hex(string_to_sign, signing_key) {
 ### 1.导航栏选择”安全策略”，新建安全策略，打开播放认证开关。保存后返回播放认证开关处，可以获取到类似asdfghjkl的密钥。
 
 ### 2.在域名或者单个流的详情页面，均可配置安全策略。
-    <img src="/static/img/2019/lss01.png" title="新建策略"/>
-    <img src="/static/img/2019/lss02.png" title="策略列表"/>
-    <img src="/static/img/2019/lss03.png" title="域名高级设置"/>
+    <img src="/static/img/2019/lss01.png" title="新建策略" width="836" height="675" loading="lazy" decoding="async"/>
+    <img src="/static/img/2019/lss02.png" title="策略列表" width="1429" height="347" loading="lazy" decoding="async"/>
+    <img src="/static/img/2019/lss03.png" title="域名高级设置" width="280" height="370" loading="lazy" decoding="async"/>
 
 ### 3.计算secret，方式为：md5（密钥+播放地址+timestamp）。
 

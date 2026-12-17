@@ -33,5 +33,5 @@ tags: ["html5"]
 
 ### 浏览器支持
 
-![support_table](/static/img/download_support_table.png)
+<img src="/static/img/download_support_table.png" alt="support_table" width="1255" height="283" loading="lazy" decoding="async">
 

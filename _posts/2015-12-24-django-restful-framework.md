@@ -3,6 +3,10 @@ layout: post
 title: django常用组件学习3——DRF
 tags: ["django","drf"]
 ---
+<div class="tldr" markdown="1">
+**TL;DR：**用 DRF 写 APP 接口的踩坑合辑：自定义用户模型要继承 AbstractUser 并设置 AUTH_USER_MODEL，多认证方式在 settings 的 REST_FRAMEWORK 里声明，序列化和视图用 ModelSerializer 加视图集能省掉大半样板代码。
+</div>
+
 DRF就是Django REST framework，官网是http://www.django-rest-framework.org/，我正在使用它来实现我们的移动APP数据接口，感觉非常的爽。
 下面是对使用中出现的问题进行一些记录。
 

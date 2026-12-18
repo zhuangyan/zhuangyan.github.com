@@ -3,6 +3,10 @@ layout: post
 title: django常用组件学习2——django-taggit
 tags: ["django"]
 ---
+<div class="tldr" markdown="1">
+**TL;DR：**django-taggit 三行接入：模型加 `tags = TaggableManager()`、pip 安装、迁移；之后 `obj.tags.add('tag')` 添加标签，配合 ModelForm 用 `parse_tags` 处理表单里的逗号分隔输入。
+</div>
+
   标签(tag)是比较新兴的一种信息管理方式，与经典的分类的区别在于：
 
 +  同一篇文章标签（Tag）可以用多个，但通常只能属于一个分类；

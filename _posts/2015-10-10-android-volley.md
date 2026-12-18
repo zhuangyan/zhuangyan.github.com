@@ -3,6 +3,10 @@ layout: post
 title: Android 网络通信框架Volley简介
 tags: ["android","volley"]
 ---
+<div class="tldr" markdown="1">
+**TL;DR：**Volley 是 Google 2013 年发布的 Android 网络框架，用请求队列统一管理优先级、缓存和重试，把 AsyncTask + HttpClient + 手写缓存那一套全部接管；文章附架构图和三种典型用法。
+</div>
+
  Volley主页 https://android.googlesource.com/platform/frameworks/volley
  http://www.youtube.com/watch?v=yhv8l9F44qo&feature=player_embedded
 

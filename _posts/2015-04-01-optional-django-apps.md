@@ -4,6 +4,10 @@ title: Optional Django Apps
 tags: ["python","django","hacks"]
 ---
 
+<div class="tldr" markdown="1">
+**TL;DR：**DB 里第三方 app 依赖缺失是 Django 工程部署的经典坑；解法是逐个尝试 import、按结果动态拼接 `INSTALLED_APPS`，同一个工程在开发机和产线机上都能启动。
+</div>
+
 A project of mine contains a number of third-party apps that are development
 related and potentially not available on every machine the project will run
 on. My general approach to dealing with these was to try and import the app in

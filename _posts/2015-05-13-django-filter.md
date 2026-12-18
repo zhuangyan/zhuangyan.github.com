@@ -4,6 +4,10 @@ title: django常用组件学习1——django-filter
 tags: ["django"]
 ---
 
+<div class="tldr" markdown="1">
+**TL;DR：**django-filter 把「查询参数 → 复杂过滤」压缩成声明式代码：定义 FilterSet（CharFilter、ChoiceFilter、RangeFilter）后 `FilterSet(queryset, data)` 一行完成过滤，表单对象直接交给模板渲染。
+</div>
+
 我们平常用django做的列表页面都会有很多查询条件。在提交查询时，views里会接收查询表单传递过来的参数，然后在queryset中根据查询条件进行过滤，最后要把过滤结果和本次查询参数在传到模板页面进行显示。[django-filter](https://github.com/alex/django-filter)组件把以上操作进行了封装，简化代码量。
 
 

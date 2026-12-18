@@ -3,6 +3,10 @@ layout: post
 title: 使用jquery.qrcode生成二维码
 tags: ["javascript","jquery"]
 ---
+<div class="tldr" markdown="1">
+**TL;DR：**引入 jQuery + jquery.qrcode，`$('#qrcode').qrcode('内容')` 就能生成二维码，支持 canvas 和 table 两种渲染；内容含中文时先转成 UTF-8 编码再传入，否则扫码结果是乱码。
+</div>
+
 听说公司技术部的建站系统实现了网页自动生成二维码的功能，我也研究下，发现用qrcode实现实在太简单了。
 
 qrcode其实是通过使用jQuery实现图形渲染，画图，支持canvas（HTML5）和table两种方式，您可以到<a href="https://github.com/jeromeetienne/jquery-qrcode" target="_blank">https://github.com/jeromeetienne/jquery-qrcode</a>获取最新的代码。

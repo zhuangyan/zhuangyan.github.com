@@ -3,6 +3,10 @@ layout: post
 title: django mysql存储emoji表情的问题
 tags: ["django","emoji"]
 ---
+<div class="tldr" markdown="1">
+**TL;DR：**MySQL 5.5 及以前的 utf8 只有 3 字节宽度，存不下 emoji 的 4 字节编码，报 `Incorrect string value`；根治方案是升级到 5.6+，并把连接和字段字符集统一改成 utf8mb4。
+</div>
+
 我的API服务接口在处理手机传来的emoji表情出现的问题，暂时没有解决办法，先记录在这里！
 问题是这样的，在mysql保存emoji表情时报错:
 

@@ -5,6 +5,10 @@ categories: [python]
 comments: true
 tags: ["python","md5"]
 ---
+<div class="tldr" markdown="1">
+**TL;DR：**`hashlib` 是 Python 2.5+ 的统一加密入口：md5/sha1 都是 `hashlib.xxx()` 一行搞定；老的 md5、sha 模块和 crypt 在新版本中已不可用，迁移时改 import 即可。
+</div>
+
 md5(Message-Digest Algorithm 5) 模块用于计算信息密文（信息摘要），得出一个128位的密文。sha模块跟md5相似，但生成的是160位的签名。使用方法是相同的。
 
 如下实例是使用md5的：

@@ -9,11 +9,12 @@ permalink: /about/
 <img src="https://www.codewars.com/users/zhuangyan/badges/large" alt="CodeWars">
 </a>
 
-* 大龄码农，已婚.
-* 大学没毕业，感谢所有给我工作机会的公司！
-* 一直在努力提升中！
-* Life is short, I use python.
-* I Love Coding!
+* **Senior AI-Powered Full-Stack Engineer**，十余年后端架构与云端实战沉淀
+* 非科班出身，用代码自证实力
+* 技术栈覆盖 Python / Cloud-Native / LLM，兼顾 TanStack 全栈开发
+* 信奉端到端交付：从系统设计、性能调优到上线运维，一人即一支队伍
+* 终身学习者，专注 AI 与传统后端的融合落地
+* 已婚 · 顾家 · 爱代码，也爱生活 —— *Life is short, I use Python.*
 
 ---
 

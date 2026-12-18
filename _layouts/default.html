@@ -165,6 +165,27 @@
           if (mq.addEventListener) mq.addEventListener('change', onSystemChange);
           else if (mq.addListener) mq.addListener(onSystemChange);
         }
+
+        // 从 bfcache 恢复页面（如按浏览器「返回」回首页）时，脚本不会重新执行，
+        // 需要在这里重新应用当前主题，否则会停留在旧快照的配色
+        function resolveTheme() {
+          var stored = null;
+          try { stored = localStorage.getItem('theme'); } catch (e) {}
+          if (stored === 'dark' || stored === 'light') return stored;
+          return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+        }
+
+        window.addEventListener('pageshow', function (e) {
+          if (e.persisted) apply(resolveTheme());
+          syncCommentsTheme(currentTheme());
+        });
+
+        // 多个标签页之间同步主题切换
+        window.addEventListener('storage', function (e) {
+          if (e.key === 'theme' && (e.newValue === 'dark' || e.newValue === 'light')) {
+            apply(e.newValue);
+          }
+        });
       })();
 
       // 当前导航高亮

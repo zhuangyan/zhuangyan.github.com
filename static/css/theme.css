@@ -963,6 +963,12 @@ mark {
 
 .utterances-comments { margin-top: 26px; }
 
+/* utterances client.js 会向 <head> 注入 .utterances { max-width: 760px }，
+   用更高优先级的选择器覆盖，让评论区跟随内容区宽度 */
+.utterances-comments .utterances {
+  max-width: 100%;
+}
+
 /* ---------------- 大屏优化 ---------------- */
 
 @media (min-width: 1440px) {

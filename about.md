@@ -14,3 +14,11 @@ permalink: /about/
 * 一直在努力提升中！
 * Life is short, I use python.
 * I Love Coding!
+
+---
+
+### 留言板
+
+有什么想说的，欢迎在下面留言交流（需使用 GitHub 账号登录）：
+
+{% include utterances.html %}

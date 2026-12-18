@@ -1,0 +1,25 @@
+---
+layout: null
+---
+# {{ site.name }}
+
+> {{ site.description }}。技术博客，持续记录 Python 后端、Linux / Manjaro 桌面、Docker 与云原生、Android 开发、AI 编程与 TanStack 全栈实践。
+
+- 作者：{{ site.name }}
+- 语言：中文
+- GitHub：https://github.com/zhuangyan
+- 构建日期：{{ site.time | date: "%Y-%m-%d" }}
+- RSS：{{ '/feed.xml' | absolute_url }}
+
+## 文章列表
+
+{% for post in site.posts %}{%- assign summary = post.excerpt | strip_html | normalize_whitespace | strip | truncate: 100 -%}
+- [{{ post.title }}]({{ post.url | absolute_url }}){% if summary != '' %}: {{ summary }}{% endif %}
+{% endfor %}
+## Optional
+
+- [归档：全部 {{ site.posts.size }} 篇文章]({{ '/archives/' | absolute_url }})
+- [按标签浏览]({{ '/tags/' | absolute_url }})
+- [站内搜索]({{ '/search/' | absolute_url }})
+- [关于我]({{ '/about/' | absolute_url }})
+- [站点地图]({{ '/sitemap.xml' | absolute_url }})

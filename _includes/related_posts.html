@@ -1,0 +1,53 @@
+{%- comment -%}
+  按标签推荐相关文章，最多 4 篇。
+  第一阶段每个标签取 1 篇（保证多样性），第二阶段补足 4 篇。
+  注意：site.tags[tag] 本身就是文章数组，不能再套 split 过滤器。
+{%- endcomment -%}
+{%- if page.tags.size > 0 -%}
+{%- assign related_posts = '' | split: '' -%}
+{%- assign related_urls = '' | split: '' -%}
+
+{%- for tag in page.tags -%}
+  {%- assign tag_posts = site.tags[tag] -%}
+  {%- if tag_posts -%}
+    {%- for post in tag_posts limit: 1 -%}
+      {%- if post.url == page.url -%}{%- continue -%}{%- endif -%}
+      {%- if related_urls contains post.url -%}{%- continue -%}{%- endif -%}
+      {%- assign related_posts = related_posts | push: post -%}
+      {%- assign related_urls = related_urls | push: post.url -%}
+    {%- endfor -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{%- if related_posts.size < 4 -%}
+  {%- for tag in page.tags -%}
+    {%- assign tag_posts = site.tags[tag] -%}
+    {%- if tag_posts -%}
+      {%- for post in tag_posts -%}
+        {%- if related_posts.size >= 4 -%}{%- break -%}{%- endif -%}
+        {%- if post.url == page.url -%}{%- continue -%}{%- endif -%}
+        {%- if related_urls contains post.url -%}{%- continue -%}{%- endif -%}
+        {%- assign related_posts = related_posts | push: post -%}
+        {%- assign related_urls = related_urls | push: post.url -%}
+      {%- endfor -%}
+    {%- endif -%}
+    {%- if related_posts.size >= 4 -%}{%- break -%}{%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+
+{%- if related_posts.size > 0 %}
+<section class="related-posts" aria-labelledby="relatedPostsTitle">
+  <h2 id="relatedPostsTitle">相关文章</h2>
+  <ul>
+    {%- for post in related_posts %}
+    <li>
+      <a href="{{ post.url }}">
+        <span class="related-title">{{ post.title | escape }}</span>
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
+      </a>
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endif -%}
+{%- endif -%}

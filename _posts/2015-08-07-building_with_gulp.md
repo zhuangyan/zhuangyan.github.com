@@ -298,13 +298,13 @@ Watcher对象也包含了一些可以调用的方法：
 
 当你改变代码的时候，BrowserSync会重新加载页面，或者如果是css文件，会直接添加进css中，页面并不需要再次刷新。这项功能在网站是禁止刷新的时候是很有用的。假设你正在开发单页应用的第4页，刷新页面就会导致你回到开始页。使用LiveReload的话，你就需要在每次改变代码之后还需要点击四次，而当你修改CSS时，插入一些变化时，BrowserSync会直接将需要修改的地方添加进CSS，就不用再点击回退。
 
-![](http://p7.qhimg.com/t01b21adb0b23364a0c.gif)
+![BrowserSync 多浏览器同步演示](http://p7.qhimg.com/t01b21adb0b23364a0c.gif)
 
 BrowserSync提供了一种在多个浏览器里测试网页的很好方式[（查看大图）](http://p7.qhimg.com/t01b21adb0b23364a0c.gif)。
 
 BrowserSync也可以在不同浏览器之间同步点击翻页、表单操作、滚动位置。你可以在电脑和iPhone上打开不同的浏览器然后进行操作。所有设备上的链接将会随之变化，当你向下滚动页面时，所有设备上页面都会向下滚动（通常还很流畅！）。当你在表单中输入文本时，每个窗口都会有输入。当你不想要这种行为时，也可以把这个功能关闭。
 
-![](http://p4.qhimg.com/t011034e5a90ce13015.gif)
+![BrowserSync 多设备操作同步演示](http://p4.qhimg.com/t011034e5a90ce13015.gif)
 
 BrowserSync不需要使用浏览器插件，因为它本身就可以给你提供文件。[（查看大图）](http://p4.qhimg.com/t011034e5a90ce13015.gif)
 

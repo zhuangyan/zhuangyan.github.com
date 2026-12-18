@@ -35,7 +35,7 @@ Successfully installed pgadmin4-4.10
 
 然后就可以启动了，命令如下:
 
-<img src="/static/img/2019/pgadmin01.png" width = "800px" title="启动" height="428" loading="lazy" decoding="async"/>
+<img src="/static/img/2019/pgadmin01.png" alt="pgAdmin4 启动命令及运行状态截图" width = "800px" title="启动" height="428" loading="lazy" decoding="async"/>
 
 
 第一次启动里需要设置用户名和密码
@@ -48,6 +48,6 @@ Successfully installed pgadmin4-4.10
 
 打开浏览器登录效果如下：
 
-<img src="/static/img/2019/pgadmin02.png" width = "800px" title="登录" height="419" loading="lazy" decoding="async"/>
-<img src="/static/img/2019/pgadmin03.png" width = "800px" title="主界面" height="385" loading="lazy" decoding="async"/>
+<img src="/static/img/2019/pgadmin02.png" alt="pgAdmin4 浏览器登录界面截图" width = "800px" title="登录" height="419" loading="lazy" decoding="async"/>
+<img src="/static/img/2019/pgadmin03.png" alt="pgAdmin4 登录后的主界面截图" width = "800px" title="主界面" height="385" loading="lazy" decoding="async"/>
 

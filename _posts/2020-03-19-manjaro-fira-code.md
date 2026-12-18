@@ -24,7 +24,7 @@ Variable True Type 是可以无极变换的 True Type 字体。
 而 Web Open Font Format 主要为网络传输优化，其特点是字体均经过压缩，其大小会比较小。
 
 打开系统的字体管理器，点击从文件安装，选中otf下的所有文件，安装到用户，就安装成功了，预览如下：
-<img src="/static/img/2020/03-04.png" width = "800px" title="otf-fira-code" height="530" loading="lazy" decoding="async"/>
+<img src="/static/img/2020/03-04.png" alt="字体管理器中 Fira Code 安装完成后的预览" width = "800px" title="otf-fira-code" height="530" loading="lazy" decoding="async"/>
 
 ## 🌩️使用包管理器安装
 
@@ -41,9 +41,9 @@ yay  -S otf-fira-code
 
 ### 在 Visual Studio Code 中启用
 在菜单里选择[File->Preferces->Settings],或直接用快捷键（ctrl+,）打开设置界面：
-<img src="/static/img/2020/03-05.png" title="settings" width="633" height="257" loading="lazy" decoding="async"/>
+<img src="/static/img/2020/03-05.png" alt="VS Code 设置界面" title="settings" width="633" height="257" loading="lazy" decoding="async"/>
 然后点击{}编辑json文件
-<img src="/static/img/2020/03-06.png" title="settings" width="173" height="70" loading="lazy" decoding="async"/>
+<img src="/static/img/2020/03-06.png" alt="VS Code 设置中编辑 settings.json 的入口" title="settings" width="173" height="70" loading="lazy" decoding="async"/>
 加入或修改如下两个选项：
 ~~~
 "editor.fontFamily": "Fira Code",
@@ -53,12 +53,12 @@ yay  -S otf-fira-code
 ### 在其他IDE中启用
 只需要将字体设置成 Fira Code 即可，记得如果看到“Enable font ligatures"的选项，一定要选上才能看到连字的效果！
 如下是我在PyCharm中的设置：
-<img src="/static/img/2020/03-07.png" title="settings" width="668" height="209" loading="lazy" decoding="async"/>
+<img src="/static/img/2020/03-07.png" alt="PyCharm 中将字体设置为 Fira Code" title="settings" width="668" height="209" loading="lazy" decoding="async"/>
 
 
 ## 🌩️敲代码测试一下
 随便写的python代码：
-<img src="/static/img/2020/03-08.png" title="python code" width="643" height="79" loading="lazy" decoding="async"/>
+<img src="/static/img/2020/03-08.png" alt="启用 Fira Code 连字后的 Python 代码效果" title="python code" width="643" height="79" loading="lazy" decoding="async"/>
 
 
 

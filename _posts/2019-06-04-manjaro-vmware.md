@@ -21,7 +21,7 @@ sudo modprobe --force-vermagic -a vmw_vmci vmmon
 
 但是我执行命令又报如下错误:
 
-　　　<img src="/static/img/2019/vmware01.jpg" width = "800px" title="错误" height="581" loading="lazy" decoding="async"/>
+　　　<img src="/static/img/2019/vmware01.jpg" alt="VMware 安装命令执行报错截图" width = "800px" title="错误" height="581" loading="lazy" decoding="async"/>
 
 ## 解决
 

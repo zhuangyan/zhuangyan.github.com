@@ -11,7 +11,7 @@ tags: ["python","django"]
 &emsp;&emsp;我想把数据库里一个表的一些ID取出来，然后传到模板中，赋值给js的一个array类型变量．
 我想django orm里的values_list方法返回值不就是一个列表里，然后再加个flat=true的参数，就是id的列表．
 网上很多文章也是这么写的，比如下图：
-<img src="/static/img/2020/values_list1.png" width = "800px" title="values_list1" height="453" loading="lazy" decoding="async"/>
+<img src="/static/img/2020/values_list1.png" alt="网上文章中使用 QuerySet.values_list 写法的截图" width = "800px" title="values_list1" height="453" loading="lazy" decoding="async"/>
 
 所以我的代码就是这样的：
 

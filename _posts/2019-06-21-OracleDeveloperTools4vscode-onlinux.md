@@ -41,4 +41,4 @@ Information:2019/6/21 下午12:04:30:Language Server ready!
 试着执行一个查询，效果如下图：
 
 
-<img src="/static/img/2019/20190621132713.png" width = "800px" title="查询结果" height="315" loading="lazy" decoding="async"/>
+<img src="/static/img/2019/20190621132713.png" alt="VS Code 中执行 Oracle 查询的结果截图" width = "800px" title="查询结果" height="315" loading="lazy" decoding="async"/>

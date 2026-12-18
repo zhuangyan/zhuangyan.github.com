@@ -963,6 +963,63 @@ mark {
 
 .utterances-comments { margin-top: 26px; }
 
+/* ---------------- 相关文章 ---------------- */
+
+.related-posts {
+  margin: 30px 0 4px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+.related-posts h2 {
+  font-size: 18px;
+  margin: 0 0 14px;
+  padding: 0;
+  border: 0;
+}
+
+.related-posts ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.related-posts li { margin: 0; }
+
+.related-posts a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  transition: border-color .15s ease, background .15s ease, color .15s ease;
+}
+
+.related-posts a:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.related-title { font-size: 15.5px; line-height: 1.5; }
+
+.related-posts time {
+  flex: none;
+  font-size: 13px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 767px) {
+  .related-posts a { flex-direction: column; gap: 2px; }
+}
+
 /* utterances client.js 会向 <head> 注入 .utterances { max-width: 760px }，
    用更高优先级的选择器覆盖，让评论区跟随内容区宽度 */
 .utterances-comments .utterances {

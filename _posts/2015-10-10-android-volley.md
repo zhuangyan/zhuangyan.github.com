@@ -11,7 +11,7 @@ tags: ["android","volley"]
 在这之前，我们在程序中需要和网络通信的时候，大体使用的东西莫过于AsyncTaskLoader，HttpURLConnection，AsyncTask，HTTPClient（Apache）等，在2013年的Google I/O 2013上，Volley发布了。Volley是Android平台上的网络通信库，能使网络通信更快，更简单，更健壮。
 这是Volley名称的由来： a burst or emission of many things or a large amount at once
 在Google IO的演讲上，其配图是一幅发射火弓箭的图，有点类似流星。见下图：
-<em class="center"><img src="/static/img/volley1.png" width="852" height="570" loading="lazy" decoding="async"></em>
+<em class="center"><img src="/static/img/volley1.png" alt="Google I/O 演讲中介绍 Volley 的配图" width="852" height="570" loading="lazy" decoding="async"></em>
 其实，从这幅图，我们也可以看出来，Volley特别适合数据量不大但是通信频繁的场景。
 
 
@@ -151,7 +151,7 @@ https://github.com/suwa-yuki/VolleySample/blob/master/src/jp/classmethod/android
 ### 4 Volley的架构设计
 Volley使用了线程池来作为基础结构，主要分为主线程，cache线程和network线程。
 主线程和cache线程都只有一个，而NetworkDispatcher线程可以有多个，这样能解决比并行问题。如下图:
-<em class="center"><img src="/static/img/volley2.png" width="967" height="538" loading="lazy" decoding="async"></em>
+<em class="center"><img src="/static/img/volley2.png" alt="Volley 请求分发线程模型示意图" width="967" height="538" loading="lazy" decoding="async"></em>
 如果在一个Activity里面启动了网络请求，而在这个网络请求还没返回结果的时候，如果Activity被结束了，则我们需要写如下代码作为防守：
 {% highlight java %}
     @Override 

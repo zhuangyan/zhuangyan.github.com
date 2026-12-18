@@ -52,5 +52,5 @@ sudo modprobe -a vmw_vmci vmmon
 
 ## 🌩️放截图纪念下
 
-<img src="/static/img/2020/mkde01.png" width = "800px" title="系统信息" height="200" loading="lazy" decoding="async"/>
-<img src="/static/img/2020/mkde02.png" width = "800px" title="桌面" height="450" loading="lazy" decoding="async"/>
+<img src="/static/img/2020/mkde01.png" alt="Manjaro KDE 桌面截图（1）" width = "800px" title="系统信息" height="200" loading="lazy" decoding="async"/>
+<img src="/static/img/2020/mkde02.png" alt="Manjaro KDE 桌面截图（2）" width = "800px" title="桌面" height="450" loading="lazy" decoding="async"/>

@@ -25,11 +25,11 @@ yay -S vmware-workstation
 ## 🌩️还没解决的问题
 * 第一，还是最先发现的那个问题，锁屏后，输入正确的密码也提示解屏失败！无法解锁！经过分析断定是sddm服务的权限有问题，但是不知道如何解析，重新安装sddm和kcmsddm服务后依然提示有问题！
 提示如下图：
-<img src="/static/img/2020/03-01.png" width = "800px" title="sddm" height="653" loading="lazy" decoding="async"/>
+<img src="/static/img/2020/03-01.png" alt="权限错误提示截图" width = "800px" title="sddm" height="653" loading="lazy" decoding="async"/>
 临时解决，关闭自动锁屏功能，如下图设置：
-<img src="/static/img/2020/03-02.png" width = "800px" title="关闭锁屏" height="575" loading="lazy" decoding="async"/>
+<img src="/static/img/2020/03-02.png" alt="关闭自动锁屏的系统设置截图" width = "800px" title="关闭锁屏" height="575" loading="lazy" decoding="async"/>
 * 第二，软件包管理工具无法使用，提示如下图：
-<img src="/static/img/2020/03-03.png" width = "800px" title="关闭锁屏" height="600" loading="lazy" decoding="async"/>
+<img src="/static/img/2020/03-03.png" alt="软件包管理工具无法使用的报错截图" width = "800px" title="关闭锁屏" height="600" loading="lazy" decoding="async"/>
 看提示是PolicyKit的错误，搜索发现polkit是个弹出要求输入root密码的组件。
 用下面命令可以看出是有一个文件权限有问题了:
 ~~~

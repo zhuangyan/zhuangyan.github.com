@@ -2,7 +2,7 @@
 <html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
-    <title>{% if page.title %}{{ page.title }} – {% endif %}{{ site.name }} – {{ site.description }}</title>
+    <title>{% if page.title %}{{ page.title | escape }} | {{ site.name }}{% else %}{{ site.name }} – {{ site.description | escape }}{% if paginator and paginator.page > 1 %} – 第 {{ paginator.page }} 页{% endif %}{% endif %}</title>
 
     {% include meta.html %}
 

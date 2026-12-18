@@ -1,27 +1,116 @@
+{%- comment -%}
+  SEO / 分享元信息
+  - description：front matter description > 文章摘要 > 站点描述，
+    统一去 HTML、压缩空白、截断 160 字符并做 HTML 转义
+  - og:image / twitter:image：静态分享卡片 static/img/og-cover.jpg（由 scripts/make_og_image.py 生成）
+  - JSON-LD：文章页输出 BlogPosting + BreadcrumbList；其他页面输出 Person，首页附带 WebSite
+{%- endcomment -%}
+
     <meta charset="utf-8" />
     <meta content='text/html; charset=utf-8' http-equiv='Content-Type'>
     <meta http-equiv='X-UA-Compatible' content='IE=edge'>
     <meta name='viewport' content='width=device-width, initial-scale=1'>
     <meta name="theme-color" content="#f7fafc" id="themeColorMeta">
 
-    {% if page.excerpt %}
-    <meta name="description" content="{{ page.excerpt| strip_html }}" />
-    <meta property="og:description" content="{{ page.excerpt| strip_html }}" />
-    {% else %}
-    <meta name="description" content="{{ site.description }}">
-    <meta property="og:description" content="{{ site.description }}" />
-    {% endif %}
-    <meta name="author" content="{{ site.name }}" />
+    {%- capture seo_description -%}
+      {%- if page.description -%}{{ page.description }}
+      {%- elsif page.excerpt -%}{{ page.excerpt | strip_html }}
+      {%- else -%}{{ site.description }}
+      {%- endif -%}
+    {%- endcapture -%}
+    {%- assign seo_description = seo_description | strip_html | normalize_whitespace | strip | truncate: 160 -%}
 
-    {% if page.url %}
-    <link rel="canonical" href="{{ site.url }}{{ page.url }}">
-    <meta property="og:url" content="{{ site.url }}{{ page.url }}">
-    {% endif %}
+    {%- assign og_image = '/static/img/og-cover.jpg' | absolute_url -%}
+    {%- assign og_title = page.title | default: site.name -%}
+    {%- assign canonical_url = page.url | default: '/' | absolute_url -%}
+    {%- capture search_url_template -%}{{ '/' | absolute_url }}search/?q={search_term_string}{%- endcapture -%}
+
+    <meta name="description" content="{{ seo_description | escape }}">
+    <meta name="author" content="{{ site.name }}">
+
+    <link rel="canonical" href="{{ canonical_url }}">
+    <meta property="og:url" content="{{ canonical_url }}">
     <meta property="og:site_name" content="{{ site.name }}">
-    <meta property="og:type" content="{% if page.date %}article{% else %}website{% endif %}">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:type" content="{% if page.collection == 'posts' %}article{% else %}website{% endif %}">
+    <meta property="og:title" content="{{ og_title | escape }}">
+    <meta property="og:description" content="{{ seo_description | escape }}">
+    <meta property="og:image" content="{{ og_image }}">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="{{ site.name }} – {{ site.description | escape }}">
 
-    {% if page.title %}
-    <meta property="og:title" content="{{ page.title }}" />
-    <meta property="twitter:title" content="{{ page.title }}" />
-    {% endif %}
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ og_title | escape }}">
+    <meta name="twitter:description" content="{{ seo_description | escape }}">
+    <meta name="twitter:image" content="{{ og_image }}">
+    <meta name="twitter:image:alt" content="{{ site.name }} – {{ site.description | escape }}">
+
+    {%- if page.date %}
+    <meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">
+    {%- endif %}
+    {%- if page.tags.size > 0 %}
+      {%- for tag in page.tags %}{% if tag != "" %}
+    <meta property="article:tag" content="{{ tag | escape }}">
+      {%- endif %}{% endfor %}
+    {%- endif %}
+
+    {%- if page.collection == 'posts' %}
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BlogPosting",
+          "headline": {{ og_title | jsonify }},
+          "description": {{ seo_description | jsonify }},
+          "image": {{ og_image | jsonify }},
+          "url": {{ canonical_url | jsonify }},
+          "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+          "inLanguage": "zh-CN",
+          "author": { "@type": "Person", "name": {{ site.name | jsonify }}, "url": {{ site.url | jsonify }} },
+          "publisher": { "@type": "Person", "name": {{ site.name | jsonify }}, "url": {{ site.url | jsonify }} },
+          "mainEntityOfPage": { "@type": "WebPage", "@id": {{ canonical_url | jsonify }} }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "首页", "item": {{ '/' | absolute_url | jsonify }} },
+            { "@type": "ListItem", "position": 2, "name": {{ og_title | jsonify }}, "item": {{ canonical_url | jsonify }} }
+          ]
+        }
+      ]
+    }
+    </script>
+    {%- else %}
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": {{ site.url | append: '/#person' | jsonify }},
+          "name": {{ site.name | jsonify }},
+          "url": {{ site.url | jsonify }},
+          "image": {{ '/static/img/avatar.jpg' | absolute_url | jsonify }},
+          "jobTitle": "Senior AI-Powered Full-Stack Engineer",
+          "description": {{ site.description | jsonify }},
+          "sameAs": [{{ 'https://github.com/zhuangyan' | jsonify }}]
+        }{%- if page.url == '/' -%},
+        {
+          "@type": "WebSite",
+          "@id": {{ site.url | append: '/#website' | jsonify }},
+          "name": {{ site.name | jsonify }},
+          "url": {{ '/' | absolute_url | jsonify }},
+          "inLanguage": "zh-CN",
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": { "@type": "EntryPoint", "urlTemplate": {{ search_url_template | jsonify }} },
+            "query-input": "required name=search_term_string"
+          }
+        }{%- endif -%}
+      ]
+    }
+    </script>
+    {%- endif %}

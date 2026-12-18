@@ -669,23 +669,56 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 
 .entry pre code { font-size: 13.5px; }
 
-/* ---------------- 返回顶部 / 二维码 ---------------- */
+/* ---------------- 返回顶部 ---------------- */
 
-.fixed { z-index: 30; }
-
-/* 二维码始终用白底，保证夜间模式可扫描 */
-.fixed #code {
-  width: 208px;
-  height: 208px;
-  left: -208px;
-  padding: 6px;
-  box-sizing: border-box;
-  background: #fff;
-  border-radius: 10px;
+.back-to-top {
+  position: fixed;
+  right: 26px;
+  bottom: 30px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--text);
   box-shadow: var(--shadow-md);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity .22s ease, transform .22s ease, background .22s ease,
+              color .22s ease, border-color .22s ease;
 }
 
-html[data-theme="dark"] .fixed a { filter: invert(1); }
+.back-to-top.show {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.back-to-top:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.back-to-top:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.back-to-top svg { width: 20px; height: 20px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .back-to-top { transition: none; }
+}
 
 /* ---------------- 页脚 ---------------- */
 
@@ -980,8 +1013,14 @@ mark {
 
   .reading-progress { top: 60px; }
 
-  /* 移动端隐藏旧版浮动二维码/回顶图标，避免遮挡正文 */
-  .fixed { display: none; }
+  /* 移动端回顶按钮略小，避免遮挡正文 */
+  .back-to-top {
+    right: 16px;
+    bottom: 18px;
+    width: 42px;
+    height: 42px;
+  }
+  .back-to-top svg { width: 18px; height: 18px; }
 
   .archive-toolbar { flex-direction: column; align-items: flex-start; gap: 10px; }
   .archive-year .timeline-container { margin: 0 14px 6px 26px; }

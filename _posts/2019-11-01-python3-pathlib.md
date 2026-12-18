@@ -5,6 +5,10 @@ tags: ["python3"]
 ---
 
 
+<div class="tldr" markdown="1">
+**TL;DR：**`from pathlib import Path` 之后，路径拼接用 `/`、读文件用 `.read_text()`、看属主用 `.stat()`，比 os.path 系列函数更直观；Python 3.4+ 应优先使用 pathlib。
+</div>
+
 pathlib是python3.4之后标准库里加入的新模块．它使用面向对象的编程方式来表示文件系统路径。可以用来代替之前的os.path子模块．
 
 ## 基本用法

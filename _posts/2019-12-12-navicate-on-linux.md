@@ -5,6 +5,10 @@ tags: ["linux"]
 ---
 
 
+<div class="tldr" markdown="1">
+**TL;DR：**Navicat 的 Linux 版基于 wine，`yay -S navicat` 一键装好；中文乱码通过注册表字体解决，「试用过期」后删掉配置文件就能重新计时。
+</div>
+
 &emsp;&emsp;我是在manjaro下安装的，其他发行版本设置一样，都是基于wine的．
 
 ## 🌩️安装

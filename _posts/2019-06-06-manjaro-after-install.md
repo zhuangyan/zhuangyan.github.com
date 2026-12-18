@@ -4,6 +4,10 @@ title: manjaro安装完后的配置
 tags: ["manjaro"]
 ---
 
+<div class="tldr" markdown="1">
+**TL;DR：**装完 Manjaro 的六步初始化：换中国镜像源、加 archlinuxcn 源、完整滚动更新、装 archlinuxcn-keyring、把家目录文件夹改成英文、最后装搜狗输入法。
+</div>
+
 　　manjaro安装的最大问题是卡在了UEFI的引导上，这个不多说了，主要记录下首次进入系统后需要做的设置！
 
 ## 更改国内源

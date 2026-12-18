@@ -5,6 +5,10 @@ tags: ["python","django"]
 ---
 
 
+<div class="tldr" markdown="1">
+**TL;DR：**`values_list(flat=True)` 返回的是 QuerySet，数据量大时直接 `str()` 出来会变成 `'...(remaining elements truncated)...'`；先 `list()` 再转字符串（或 json.dumps）即可，这正是本地小数据测试暴露不出来的原因。
+</div>
+
 &emsp;&emsp;我的程序上线又出Bug了，这次又是开发环境没问题，生产环境不能用．原因是我对QuerySet的values_list方法返回值类型理解有问题．
 
 ## 🌩️开发过程

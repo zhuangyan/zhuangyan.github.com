@@ -4,6 +4,10 @@ title: HTML5中a标签的download属性
 tags: ["html5"]
 ---
 
+<div class="tldr" markdown="1">
+**TL;DR：**`<a href="x.jpg" download>` 让浏览器下载资源而不是打开它，还能用 `download="新名字.jpg"` 重命名；IE 不支持，跨域下载会被忽略并退化为普通跳转。
+</div>
+
 ### 基本用法
 
 1.不修改下载文件的名

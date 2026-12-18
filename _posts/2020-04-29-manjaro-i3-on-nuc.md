@@ -5,6 +5,10 @@ tags: ["manjaro","i3wm"]
 ---
 
 
+<div class="tldr" markdown="1">
+**TL;DR：**资源有限的 NUC 上，i3 窗口管理器比 KDE 轻量得多；中文显示、fcitx 五笔输入法和自定义快捷键三个问题都是一次性配置，折腾完以后日常流畅。
+</div>
+
 &emsp;&emsp;本月入手一个NUC主机在家使用，安装双系统，win10给孩子上网课，linux写代码。由于入手的＂艾莱峡谷＂无法扩展内存，为了节省资源，linux没有安装在公司使用的Manjaro KDE,而是最终选择了Manjaro i3.安装配置过程中的一些问题记录一下．
 
 ## 🌩️中文显示问题

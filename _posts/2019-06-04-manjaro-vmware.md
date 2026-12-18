@@ -4,6 +4,10 @@ title: manjaro上安装vmware遇到的问题及解决
 tags: ["manjaro","vmware"]
 ---
 
+<div class="tldr" markdown="1">
+**TL;DR：**VMware 启动报 `Could not open /dev/vmmon`，根因是内核更新后 vmmon 模块失效；`vmware-modconfig --console --install-all` 重新编译模块即可恢复，写进 rc.local 才能在每次重启后自动生效。
+</div>
+
 　　在公司的新电脑上安装了manjaro linux用于开发，但是有些软件还是需要在windows上运行，所以还要安装虚拟机，但是遇到了些问题，用了很长时间才解决．
 
 ## 问题描述

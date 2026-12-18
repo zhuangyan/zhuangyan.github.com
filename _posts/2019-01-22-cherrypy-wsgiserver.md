@@ -4,6 +4,10 @@ title: CherryPy的WSGIServer使用
 tags: ["cherrypy","WSGIServer"]
 ---
 
+<div class="tldr" markdown="1">
+**TL;DR：**CherryPy 内置纯 Python 的 WSGIServer，`cherrypy.quickstart()` 一行就能跑起 web 服务；基准测试中性能接近 Gunicorn 和 Meinheld，适合不想引入额外依赖的中小部署。
+</div>
+
 <a href="https://cherrypy.org/" target="_blank">CherryPy</a>是一个最简单的python web框架．
 
 它虽简单，但是还内置了一个不错的WSGIServer．

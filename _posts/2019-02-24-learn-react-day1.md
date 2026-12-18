@@ -3,6 +3,10 @@ layout: post
 title: 自学react第一天
 tags: ["react"]
 ---
+<div class="tldr" markdown="1">
+**TL;DR：**用 `npx create-react-app my-app` 五分钟创建并跑起 React 项目，顺手理清 npx、yarn 和 react-scripts 各自负责什么：脚手架只管生成，开发服务器和构建都归 react-scripts。
+</div>
+
 不知道为什么就想学学前端了！按照官网教程来创建第一个项目！
 https://reactjs.org/docs/create-a-new-react-app.html
 

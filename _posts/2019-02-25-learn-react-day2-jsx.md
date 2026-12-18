@@ -4,6 +4,10 @@ title: 自学react第二天
 tags: ["react"]
 ---
 
+<div class="tldr" markdown="1">
+**TL;DR：**JSX 不是模板语言，而是 JavaScript 的语法扩展，编译后就是普通的 `React.createElement` 调用；它能嵌入表达式、作为值传递，这也是 React 渲染逻辑与 UI 逻辑天然耦合的原因。
+</div>
+
 JSX是一种JavaScript的语法扩展，运用于React架构中，其格式比较像是模版语言，但事实上完全是在JavaScript内部实现的。元素是构成React应用的最小单位，JSX就是用来声明React当中的元素，React使用JSX来描述用户界面。
 
 

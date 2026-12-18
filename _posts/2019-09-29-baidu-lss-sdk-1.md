@@ -4,6 +4,10 @@ title: 百度音视频直播LSS平台SDK开发学习之一开发环境准备
 tags: ["baidu","LSS"]
 ---
 
+<div class="tldr" markdown="1">
+**TL;DR：**开通百度 LSS 直播服务后，用 Java SDK 写第一个程序：在 Manjaro 上装 IDEA、配 Maven 依赖、建测试类，跑通 SDK 初始化和接口调用。
+</div>
+
 开始研究百度云的视频直播LSS平台，首先在管理控制台开通服务，设置好域名．文档在这里,https://cloud.baidu.com/doc/LSS/s/Bjwvyyd56!
 然后就开始学习SDK接口，目前为止只有java和php的版本，对于我开说有点困难，还要从开发环境安装开始！
 

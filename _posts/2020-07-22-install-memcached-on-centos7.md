@@ -5,6 +5,10 @@ tags: ["memcached","centos"]
 ---
 
 
+<div class="tldr" markdown="1">
+**TL;DR：**CentOS 7 上手动编译 memcached 比 yum 包新好几个版本：按 gcc → libevent → memcached 的顺序编译安装，`-d -u nobody` 后台启动即可。
+</div>
+
 &emsp;&emsp;memcached是一套分布式的快取系统，与redis相似,其本质上就是一个内存key-value数据库。用python读取memcached数据很方便，所以我们项目通常使用memcached．
 
 ## 🌩️安装gcc

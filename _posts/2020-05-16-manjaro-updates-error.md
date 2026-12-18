@@ -5,6 +5,10 @@ tags: ["manjaro","i3wm"]
 ---
 
 
+<div class="tldr" markdown="1">
+**TL;DR：**5 月 15 日滚动更新带出两个典型问题：deepin-screenshot 被 deepin-screen-recorder 取代，截图快捷键要重新绑定；compton 因为配置里的废弃选项 `paint-on-overlay` 直接拒绝启动，删掉该行就恢复半透明。
+</div>
+
 &emsp;&emsp;昨天把公司和家里的系统都进行了滚动更新！出现了两个问题，记录一下。
 
 ## 🌩️深度截图工具deepin-screenshot升级为deepin-screen-recorder

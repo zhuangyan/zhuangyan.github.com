@@ -4,6 +4,10 @@ title: centos7下安装mongodb4
 tags: ["mongodb"]
 ---
 
+<div class="tldr" markdown="1">
+**TL;DR：**在 CentOS 7 + 阿里云主机上不用 yum 版 MongoDB：下载 4.x 官方压缩包 → 配环境变量 → 建 dbpath → 改 mongod.conf → 授权，五步从零跑起来。
+</div>
+
 使用的是阿里云主机的centos7.4
 
 ## 下载源文件

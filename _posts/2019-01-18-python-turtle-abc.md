@@ -4,6 +4,10 @@ title: 海龟绘图入门
 tags: ["turtle","python"]
 ---
 
+<div class="tldr" markdown="1">
+**TL;DR：**十行代码画出海龟绘图：`import turtle` 即可；在 Ubuntu/Manjaro 下导入崩溃多半是缺 tkinter，装 `python3-tk` 解决，文中附全部画笔、运动和颜色函数表。
+</div>
+
 Python 自带了一个非常有趣的 海龟绘图程序 (turtle),诞生于1969年 , 主要用于程序设计入门,门级别的图形绘制函数.
 
 在window下可以直接引用，在Ubuntu系统下的使用时，在python文件中（或者运行python/python3）导入import turtle时出现崩溃traceback。

@@ -3,6 +3,10 @@ layout: post
 title: beeprint:比 pprint 更好的打印工具
 tags: ["python"]
 ---
+<div class="tldr" markdown="1">
+**TL;DR：**beeprint 是国人写的调试打印库，嵌套 dict/list/tuple 自动对齐并彩色标注，比 pprint 直观得多；`pip install beeprint` 后 `from beeprint import pp` 就可以全局替换。
+</div>
+
 beeprint是一个国人写的打印工具，类似 [pprint] ，主要是调试的时候用．
 
 项目地址:https://github.com/panyanyany/beeprint

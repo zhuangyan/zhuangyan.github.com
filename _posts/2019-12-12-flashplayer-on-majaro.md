@@ -5,6 +5,10 @@ tags: ["manjaro"]
 ---
 
 
+<div class="tldr" markdown="1">
+**TL;DR：**2020 年仍有 RTMP 直播流只能用 Flash 播放的场景（如百度 cyberplayer）；Flash 官网提供三种安装包，解开后把 flashplayer 放到浏览器插件目录即可，文中记录 Manjaro 下的完整装法。
+</div>
+
 &emsp;&emsp;虽然快到2020年了，但是有的在线视频播放器还是在用flash技术，如百度的web播放器cyberplayer，在播放rtmp直播流时，只能用flash播放，无法使用html5.
 所以我需要在我的manjaro上安装个flash player.
 

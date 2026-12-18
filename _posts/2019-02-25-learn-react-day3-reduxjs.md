@@ -4,6 +4,10 @@ title: 自学react第三天
 tags: ["react"]
 ---
 
+<div class="tldr" markdown="1">
+**TL;DR：**看懂 Redux 最省力的方式是跑一遍官方 counter-vanilla 示例：state 只能通过纯函数 reducer 响应 action 修改，这就是它可预测、可回放的全部秘密。
+</div>
+
 　　Redux由Dan Abramov在2015年创建的科技术语。是受2014年Facebook的Flux架构以及函数式编程语言Elm启发。很快，Redux因其简单易学体积小在短时间内成为最热门的前端架构。
 
 ## 简介

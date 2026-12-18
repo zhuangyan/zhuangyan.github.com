@@ -5,6 +5,10 @@ tags: ["python"]
 ---
 
 
+<div class="tldr" markdown="1">
+**TL;DR：**Spleeter 在 Windows 上直接用 pip 装大概率报依赖错误；跟着文章的 Anaconda → conda install 顺序走可以绕开 TensorFlow 版本冲突，一次装好。
+</div>
+
 &emsp;&emsp;去年写了一篇关于python音轨分离神器spleeter的文章，但是我写的是在linux下安装的，总有人在评论里问如何在window下安装。所以我打算在window下安装试一下。
 
 ## 打开官方原码库

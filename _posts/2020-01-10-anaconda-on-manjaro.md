@@ -5,6 +5,10 @@ tags: ["python","anaconda"]
 ---
 
 
+<div class="tldr" markdown="1">
+**TL;DR：**用 Anaconda 管理多个 Python 环境的通用套路：装好后先换清华源加速，再用 `conda create -n env python=3.x` 建环境、activate 切换，就不用担心系统 Python 被污染。
+</div>
+
 &emsp;&emsp;由于新安装了系统及开发环境，所以我决定以后用Anaconda来管理我的python开发环境。
 
 

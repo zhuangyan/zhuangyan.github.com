@@ -4,6 +4,10 @@ title: 在Manjaro下安装pgadmin4
 tags: ["manjaro"]
 ---
 
+<div class="tldr" markdown="1">
+**TL;DR：**pacman 装 pgadmin4 会和系统里多版本 Python 的包冲突；绕过包管理器直接下载官方 whl 用 pip 安装，再把 /var/lib/pgadmin 和日志目录的属主改成自己，就能不用 sudo 启动。
+</div>
+
 我在manjaro下用默认折包管理工具pacman安装pgadmin4时出现了如下错误：
 
 ~~~

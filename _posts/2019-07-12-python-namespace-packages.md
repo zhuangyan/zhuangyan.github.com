@@ -4,6 +4,10 @@ title: python的命名空间包
 tags: ["python"]
 ---
 
+<div class="tldr" markdown="1">
+**TL;DR：**Python 3 的命名空间包让同一个逻辑包拆给多个独立分发包：没有 `__init__.py` 的 naive 方式最简单，pkgutil 和 pkg_resources 方式用于兼容旧版本。
+</div>
+
 命名空间包允许您将单个包中的子包和模块拆分为多个独立的分发包（在本文档中称为分发包，以避免混淆）。例如，如果您具有以下包结构： 
 
 ~~~

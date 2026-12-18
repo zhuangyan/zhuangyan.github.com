@@ -4,6 +4,10 @@ title: centos7上搭建lsyncd服务
 tags: ["centos","lsyncd"]
 ---
 
+<div class="tldr" markdown="1">
+**TL;DR：**lsyncd 用 inotify 监听文件变化并触发 rsync，实时同步多台服务器，比三年前的 unison+inotify 方案更轻、配置更少；CentOS 7 上装好 EPEL 后只需要一份 lua 配置。
+</div>
+
 　　三年前研究多台服务器上的文件同步用的是“unison+inotify”的方案（https://www.zhuangyan.cn/centos6-rsync/），现在又有的文件同步的需要，研究一下新的技术．发现lsyncd是很好的开源方案，所以在centos7上部署了一下．
 
 ## 简介

@@ -4,6 +4,10 @@ title: Lodash学习
 tags: ["前端"]
 ---
 
+<div class="tldr" markdown="1">
+**TL;DR：**lodash 之于 JavaScript 就像 requests 之于 Python——人人都在用的基础库；`_.chunk` 切分数组、`_.compact` 去假值、`_.uniq` 去重，先把这三个用熟就能明显少写循环。
+</div>
+
 　　今天在知乎看到了＂如何看待前端面试不知道 lodash 被嘲讽不可思议？"的问题,感觉这个事件就像＂python程序员不知道requests"一样，或者相当于写c++的没听说过boost，或者写java的没听说过Apache commons。都是知名的实用工具库，你可以没用过，但是没听说过是不应该的．
 GitHub 上 lodash 仓库的 Star 数量 37.8k，和 jQuery Vue 等是一个级别的。
 

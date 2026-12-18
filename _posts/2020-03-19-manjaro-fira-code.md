@@ -5,6 +5,10 @@ tags: ["manjaro","Fira"]
 ---
 
 
+<div class="tldr" markdown="1">
+**TL;DR：**Fira Code 用连字把 `->`、`!=`、`=>` 变成整套箭头符号，代码一眼可读；装好字体后在 VS Code 开启 `editor.fontLigatures`，其他 IDE 设置同名字体即可。
+</div>
+
 &emsp;&emsp;Fira 是 Mozilla 主推的字体系列，Fira Code 是基于 Fira Mono 等宽字体的一个扩展，主要特点是加入了编程连字特性（ligatures）。
 Fira Code 就是利用这个特性对编程中的常用符号进行优化，比如把输入的「!=」直接显示成「≠」或者把「>=」变成「≥ 」等等，以此来提高代码的可读性。
 

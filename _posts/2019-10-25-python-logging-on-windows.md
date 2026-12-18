@@ -5,6 +5,10 @@ tags: ["python","logging"]
 ---
 
 
+<div class="tldr" markdown="1">
+**TL;DR：**Python 自带的 FileHandler 缺少多线程保护，Windows 上会报「另一个程序正在使用此文件」；换用 concurrent-log-handler 并在 handler 里指定它即可解决。
+</div>
+
 Python中的logging模块自带的一些handlers,在使用多线程的情况在，部署在windows系统时，会报＂另一个程序正在使用此文件，进程无法访问。＂的错误．
 
 ## 解决方法

@@ -4,6 +4,10 @@ title: 在centos7上使用uwsgi部署flask应用
 tags: ["服务器","uwsgi]"]
 ---
 
+<div class="tldr" markdown="1">
+**TL;DR：**CentOS 7 上用 uwsgi 部署 Flask 的关键差别：先装 `python-devel` 和 pip，`uwsgi --http` 前台验证逻辑，最后改用 ini 文件加 nginx 反代才稳定跑生产。
+</div>
+
 步骤基本和<a href="http://www.zhuangyan.cn/3-centos6-nginx-uwsgi-django1.6/" target="_blank">centos6.5上部署django服务</a>差不多，就是uwsgi会出现各种怪异的问题。
 详细记录如下：
 

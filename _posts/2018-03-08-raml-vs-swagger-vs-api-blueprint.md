@@ -4,6 +4,10 @@ title: 三大API设计工具对比
 tags: ["raml","swagger","api-blueprint"]
 ---
 
+<div class="tldr" markdown="1">
+**TL;DR：**三者的定位差异：RAML 的 YAML 对设计文档最友好，Swagger 生态和代码生成最成熟，API-Blueprint 可读性最好但工具链弱；选工具本质是选你更看重设计还是代码。
+</div>
+
 API设计工具中常常会拿RAML、Swagger、API-Blueprint这三种工具进行讨论比较，它们都是用来描述和辅助API开发的，只是它们之间的侧重有所不同。
 
 ## 社区比较

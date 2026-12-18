@@ -5,6 +5,10 @@ tags: ["服务器","nginx"]
 ---
 
 
+<div class="tldr" markdown="1">
+**TL;DR：**最小化的 CentOS 7 先 `yum install wget net-tools` 并换 163 源，再下载 nginx 源码和 pcre 依赖编译安装；装完配好 systemd 单元，nginx 就能开机自启。
+</div>
+
 ### 操作系统
 
 以最小化方式安装的centos7,安装完成后连wget,ifconfig命令都没有。用yum安装下

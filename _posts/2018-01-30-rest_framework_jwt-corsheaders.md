@@ -4,6 +4,10 @@ title: django-rest-framework的JWT认证跨域问题解决
 tags: ["django","jwt","cors"]
 ---
 
+<div class="tldr" markdown="1">
+**TL;DR：**ajax 请求 JWT 接口失败是浏览器 CORS 预检拦截（App 和 curl 不受影响）；装 django-cors-headers 即可解决，但它要求 Django 1.8+，老项目得先升级或重建测试工程。
+</div>
+
 公司准备搞前后端分离，我想写一个ajax跨域请求远程接口的例子，我首先想到了２年多前写的ＡＰＰ服务端接口，那是一个JWT认证的接口，但是我写ajax测试的时候，登录请求总是失败！
 错误信息为：
 ~~~

@@ -4,6 +4,10 @@ title: Centos6下安装Mongodb服务
 tags: ["mongo"]
 ---
 
+<div class="tldr" markdown="1">
+**TL;DR：**CentOS 6 装 MongoDB 3.6 两条路：源码包解压即用适合快速验证；官方 repo `yum install` 会自动创建 mongod 用户和开机服务，生产环境选后者。
+</div>
+
 分源码安装和yum安装两部分
 
 

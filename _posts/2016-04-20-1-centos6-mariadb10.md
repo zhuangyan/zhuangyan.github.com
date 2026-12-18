@@ -4,6 +4,10 @@ title: centos6.5上安装MariaDB10.1
 tags: ["服务器", "centos","mariadb","mysql"]
 ---
 
+<div class="tldr" markdown="1">
+**TL;DR：**CentOS 6.5 上通过官方 yum 源装 MariaDB 10.1：写好 repo 文件 → `yum install MariaDB-server MariaDB-client` → `service mysql start` → 用 `mysql_secure_installation` 设 root 密码并决定远程访问。
+</div>
+
   MariaDB数据库管理系统是MySQL的一个分支，主要由开源社区在维护，采用GPL授权许可 MariaDB的目的是完全兼容MySQL，包括API和命令行，使之能轻松成为MySQL的代替品。在存储引擎方面，使用XtraDB（英语：XtraDB）来代替MySQL的InnoDB。 MariaDB由MySQL的创始人Michael Widenius（英语：Michael Widenius）主导开发，他早前曾以10亿美元的价格，将自己创建的公司MySQL AB卖给了SUN，此后，随着SUN被甲骨文收购，MySQL的所有权也落入Oracle的手中。MariaDB名称来自Michael Widenius的女儿Maria的名字。
 
 ## 添加ＹＵＭ源,如下

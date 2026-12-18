@@ -4,6 +4,10 @@ title: BootstrapValidator使用指南
 tags: ["bootstrap","validator"]
 ---
 
+<div class="tldr" markdown="1">
+**TL;DR：**BootstrapValidator 的用法固定在四步：引入 jQuery + Bootstrap + 插件 → 写 rules 规则 → 绑定 fields → `$("#form").bootstrapValidator()` 初始化；自定义验证用 `addMethod` 扩展，作者已停更，版本号要锁定。
+</div>
+
 因为项目需要数据验证，看bootstrapValidator还不错,虽然作者在2014年就不更新,去推广自己的收费组件formvalidation了.但是我没有找到更合适的免费组件,就用这个了.下面总结一下用法.
 
 

@@ -3,6 +3,10 @@ layout: post
 title: Android的URLEncoder编码问题
 tags: ["android", "urlencoder"]
 ---
+<div class="tldr" markdown="1">
+**TL;DR：**Java 的 `URLEncoder` 把空格编码成 `+`，而 Python 端 `unquote` 不会把 `+` 还原成空格；两端约定统一标准（服务端先把 `+` 替换成 `%20`，或改用 `unquote_plus`）才能互通。
+</div>
+
 我们安卓客户端与服务接口进行交换时需要对字符串参数进行URLEncoder编码。测试时发现，用java.net.URLEncoder类encode以后,会把空格转变成"+"。由于服务端是用python写的，用urllib.unquote无法正常解码。
 
 {% highlight python %}

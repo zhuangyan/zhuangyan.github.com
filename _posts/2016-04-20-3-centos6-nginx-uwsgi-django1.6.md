@@ -4,6 +4,10 @@ title: centos6.5上部署django服务
 tags: ["服务器", "nginx","django"]
 ---
 
+<div class="tldr" markdown="1">
+**TL;DR：**CentOS 6.5 上用 nginx + uwsgi 部署 Django 1.6 的完整链路：编译 Python → 建独立 django 用户 → pip 装 uwsgi 和 Django → 写 ini 配置里的 master 和 socket → nginx 反代，一步不漏地跑起生产服务。
+</div>
+
   本文记录我在联通沃云服务器上部署Django服务的过程，Nginx安装已上篇文章中说明。本文主要说明使用uwsgi整合nginx和django的过程。
 
 ## 准备安装资源

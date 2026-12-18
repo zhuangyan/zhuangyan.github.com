@@ -4,6 +4,10 @@ title: 安全部署MongoDB最佳实践
 tags: ["mongo"]
 ---
 
+<div class="tldr" markdown="1">
+**TL;DR：**MongoDB 安全部署五件事：不要暴露在公网或 DMZ、开启认证、上 SSL、关闭 HTTP/REST 端口、按最小权限建用户；默认裸奔的 MongoDB 被扫到就是脱库。
+</div>
+
 MongoDB provides various features, such as authentication, access control, encryption, to secure your MongoDB deployments. 
 
 

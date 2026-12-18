@@ -4,6 +4,10 @@ title: iptables学习笔记
 tags: ["linux", "iptables"]
 ---
 
+<div class="tldr" markdown="1">
+**TL;DR：**iptables 先设默认策略再按需放行：`-P INPUT DROP` 后逐条 `-A INPUT -p tcp --dport 22 -j ACCEPT`，最后 `service iptables save` 保存，否则重启服务器规则全部丢失。
+</div>
+
   以前只会用service iptables stop和service iptables start 关闭和开放防火墙，现在有空学习iptables规则的详细设置了。
 
 ##  关闭所有的 INPUT FORWARD OUTPUT

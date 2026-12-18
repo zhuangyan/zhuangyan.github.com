@@ -4,6 +4,10 @@ title: 使用nginx实现负载均衡
 tags: ["服务器", "nginx","负载均衡"]
 ---
 
+<div class="tldr" markdown="1">
+**TL;DR：**nginx 负载均衡的核心是 upstream 块：把多台后端写进 `upstream backend`、server 节点 `proxy_pass` 过去，再配 weight 和 max_fails 控制分发策略，多应用还能按 server_name 分流。
+</div>
+
   前面文章我已经记录了<a href="http://www.zhuangyan.cn/2-centos6-nginx1.8/" target="_blank">如何部署Nginx</a>和<a href="http://www.zhuangyan.cn/3-centos6-nginx-uwsgi-django1.6/" target="_blank">如果部署django</a>，如果不做负载均衡，按步骤把nginx和django部署到一台服务上就可以实现WEB服务。但是为了保证服务的性能和稳定性，我们就需要实现负载均衡。
   负载均衡的基本原理就是前端服务器用来接收请求再分发给后端的服务器进行处理。所以我们前端要只部署nginx服务，后端可以只部署uwsgi和django,也可以部署nginx+uwsgi+django。本文主要记录前端服务器的nginx.conf配置。
 

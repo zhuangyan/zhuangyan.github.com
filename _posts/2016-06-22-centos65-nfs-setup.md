@@ -5,6 +5,10 @@ tags: ["linux"]
 ---
 
 
+<div class="tldr" markdown="1">
+**TL;DR：**NFS 共享目录三步走：服务端装 nfs-utils 并配置 `/etc/exports`（指定客户端 IP 和 rw/sync 权限）→ 启动 nfs 服务 → 客户端 `mount -t nfs` 挂载；防火墙要放行 rpcbind 和 nfs 端口。
+</div>
+
 ###  NFS服务简介
 
 

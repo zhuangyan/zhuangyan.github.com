@@ -3,6 +3,10 @@ layout: post
 title: HttpURLConnection使用总结
 tags: ["java", "HttpURLConnection"]
 ---
+<div class="tldr" markdown="1">
+**TL;DR：**Android 上 HttpURLConnection 的标准用法：GET/POST 分别设置请求方式、流和超时，POST 中文体用 UTF-8 编码，再配一个统一的工具类封装异常和证书处理，能少踩一半网络层的坑。
+</div>
+
 我写的APP服务接口差不多完成了，现在开始帮助开发Android程序，有很多东西还不熟悉。
 我们的Android程序使用HttpURLConnection请求数据接口服务，初次使用，遇到一些问题记录一下：
 

@@ -4,6 +4,10 @@ title: MongoDB用户授权配置
 tags: ["mongo"]
 ---
 
+<div class="tldr" markdown="1">
+**TL;DR：**MongoDB 默认没有权限控制，生产环境按顺序配置：改 `/etc/mongodb.conf` 打开 `auth` → 重启 → `db.createUser` 建 admin(root) 和业务用户(readWrite)；先用 localhost 例外进库，否则会把自己锁在门外。
+</div>
+
 MongoDB数据库默认情况下是没有做权限控制的，只要能够连接所开放的端口就能进行访问，而且拥有root级别的权限；对于生产环境而言是极不安全的.
 所以在生产环境部署时还要做很多安全设置，本文主要讲用户授权模块的设置．
 其他设置请搜索＜安全部署MongoDB最佳实践>一文．

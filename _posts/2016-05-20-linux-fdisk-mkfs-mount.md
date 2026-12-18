@@ -4,6 +4,10 @@ title: linux服务器挂载新硬盘操作
 tags: ["linux"]
 ---
 
+<div class="tldr" markdown="1">
+**TL;DR：**挂载新硬盘的标准五步：`fdisk -l` 确认设备 → `fdisk /dev/vdb` 分区 → `mkfs.ext4` 格式化 → `mount` 挂载并写进 fstab → `df -h` 验证，任何一步跳过都可能出问题。
+</div>
+
   整理记录给服务器新硬盘格式化，分区并挂载到目录的操作。
 
 ##  查看现有硬盘情况

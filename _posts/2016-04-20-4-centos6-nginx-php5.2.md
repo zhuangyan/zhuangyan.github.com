@@ -4,6 +4,10 @@ title: centos6.5上部署PHP服务
 tags: ["服务器", "nginx","php"]
 ---
 
+<div class="tldr" markdown="1">
+**TL;DR：**在老旧的 CentOS 6.5 上编译 PHP 5.2：configure 时带上 libjpeg、libpng、libxml2 开发包，再用 fastcgi_pass 把 nginx 和 php-cgi 对接，最后 info.php 验证生效。
+</div>
+
   本文记录我在联通沃云服务器上部署PHP服务的过程，Nginx安装已在<a href="/2-centos6-nginx1.8" target="_blank">前篇文章</a>中说明。本文主要说整合nginx和php的过程。
 
 ## 准备安装资源

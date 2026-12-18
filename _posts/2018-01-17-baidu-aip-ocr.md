@@ -4,6 +4,10 @@ title: 基于百度AI的文字识别-Python
 tags: ["baidu","ocr"]
 ---
 
+<div class="tldr" markdown="1">
+**TL;DR：**百度 OCR 接入只要三步：`pip install baidu-aip` → 用 APP_ID/API_KEY/SECRET_KEY 初始化 `AipOcr` → `basicGeneral()` 传图片路径拿识别结果，免费额度足够小工具使用。
+</div>
+
 使用百度AI的文字识别库，做出的调用示例，其中filePath是图片的路径，可以自行传入一张带有文字的图片，进行识别。
 
 

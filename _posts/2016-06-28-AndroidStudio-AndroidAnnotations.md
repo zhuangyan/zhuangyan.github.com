@@ -5,6 +5,10 @@ tags: ["android"]
 ---
 
 
+<div class="tldr" markdown="1">
+**TL;DR：**Android Studio 集成 AndroidAnnotations 要三处配合：根 build.gradle 引入 `android-apt` 插件、模块 build.gradle 添加依赖和 `apt` 配置、装完 Clean-Rebuild；缺一处就会报找不到生成的 `XxxActivity_` 类。
+</div>
+
 ### AndroidAnnotations简介
 
 AndroidAnnotations是一个能够让你快速进行Android开发的开源框架，它能让你专注于真正重要的地方。

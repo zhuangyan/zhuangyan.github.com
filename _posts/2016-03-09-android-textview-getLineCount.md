@@ -3,6 +3,10 @@ layout: post
 title: Android实现类似朋友圈显示全文的功能
 tags: ["android"]
 ---
+<div class="tldr" markdown="1">
+**TL;DR：**`TextView.getLineCount()` 在布局完成前调用拿到的行数不准；等控件真正 attach 之后（`view.post` 或 `OnGlobalLayoutListener`）再判断是否超过 3 行，用 `getLayout().getLineCount()` 决定「显示全文」按钮的显隐。
+</div>
+
 项目中要实现一个类似朋友圈显示收起全文的功能，这个功能看起来简单，但对于我这个新手来说确实费了些时间。
 首先，在adpter_item.xml中定义textview的lines="3",然后定义个“全文”按钮，默认不显示，如下：
 

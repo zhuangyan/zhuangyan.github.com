@@ -3,6 +3,10 @@ layout: post
 title: Bootstrap模式对话框学习
 tags: ["bootstrap","前端"]
 ---
+<div class="tldr" markdown="1">
+**TL;DR：**Bootstrap 2 → 3 的模态框有两个坑：HTML 结构从 `.modal-body` 移到了 `.modal-content`，remote 内容加载目标跟着变；模态框默认缓存首次内容，动态场景要先 `$('#myModal').removeData('bs.modal')` 再打开。
+</div>
+
   bootstrap的模式对话框在2.X版本中用的挺好的，换到3.X遇到了一些问题！
 
 ### 版本变化

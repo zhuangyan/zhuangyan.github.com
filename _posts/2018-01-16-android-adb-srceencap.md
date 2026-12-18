@@ -4,6 +4,10 @@ title: Android截图命令screencap
 tags: ["android","adb"]
 ---
 
+<div class="tldr" markdown="1">
+**TL;DR：**`adb shell screencap -p /sdcard/a.png` 截图后 `adb pull` 拉回电脑；用 alias 封装成一条命令完成「截图 → 命名 → 拉取」，做录屏或游戏脚本的素材采集特别顺手。
+</div>
+
 Android截图命令学习，用来写游戏外挂挺好，截图到电脑上进行分析．
 
 

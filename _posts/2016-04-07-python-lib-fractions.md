@@ -3,6 +3,10 @@ layout: post
 title: Python中分数的相关使用教程
 tags: ["python"]
 ---
+<div class="tldr" markdown="1">
+**TL;DR：**`Fraction(分子, 分母)` 自动约分，加减乘除和比较都精确无误差；配合 `float()` 和 `limit_denominator()`，需要分数运算时它比浮点数可靠得多。
+</div>
+
 这篇文章主要介绍了Python中分数的相关使用教程,主要涉及分数的计算、约分等简单操作，是Python学习过程当中的基础，需要的朋友可以参考下。
 
 你可能不需要经常处理分数，但当你需要时，Python的Fraction类会给你很大的帮助。在该指南中，我将提供一些有趣的实例，用于展示如何处理分数，突出显示一些很酷的功能。

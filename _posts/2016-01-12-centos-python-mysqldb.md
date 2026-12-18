@@ -3,6 +3,10 @@ layout: post
 title: centos下安装MySQL-python
 tags: ["centos","mysql-python"]
 ---
+<div class="tldr" markdown="1">
+**TL;DR：**centos6.5 上编译 MySQL-python 1.2.5 第一步就报 `mysql_config: command not found`；先 `yum install mysql-devel` 补齐 mysql_config，再 `python setup.py install` 才能顺利装上。
+</div>
+
 linux环境下安装MySQL-python比较复杂，现在记录一下我在centos6.5上面安装MySQL-python-1.2.5的过程。
 
 * 首先下载MySQL-python-1.2.5.zip
